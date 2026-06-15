@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Eye Consult · Junho · Planejamento de Conteúdo</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --navy:       #0A1A30;
+      --navy-2:     #0D2645;
+      --navy-3:     #102e54;
+      --blue:       #2E7BD6;
+      --blue-light: #5DA9E9;
+      --orange:     #E8924E;
+      --light:      #F2F6FB;
+      --white:      #FFFFFF;
+      --text:       #C9D6E5;
+      --text-dim:   #7C8DA3;
+      --line:       rgba(255,255,255,0.08);
+      --font: 'Manrope', sans-serif;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { background: var(--navy); font-family: var(--font); color: var(--white); overflow-x: hidden; -webkit-font-smoothing: antialiased; }
+
+    /* ─── NAV ─── */
+    .nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      padding: 14px 40px;
+      display: flex; justify-content: space-between; align-items: center;
+      background: rgba(10,26,48,0.88); backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--line);
+    }
+    .logo { display: flex; align-items: center; gap: 9px; }
+    .logo svg { width: 24px; height: 24px; }
+    .logo span { font-size: 16px; font-weight: 700; letter-spacing: -0.01em; }
+    .logo span b { font-weight: 400; color: var(--text); }
+    .nav-tag {
+      font-size: 10px; font-weight: 700; letter-spacing: 0.12em;
+      text-transform: uppercase; color: var(--blue-light);
+      padding: 5px 13px; border: 1px solid rgba(46,123,214,0.4); border-radius: 100px;
+    }
+
+    /* ─── UTIL ─── */
+    .blue { color: var(--blue-light); }
+    .reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.6s ease, transform 0.6s ease; }
+    .reveal.visible { opacity: 1; transform: none; }
+    .d1{transition-delay:.08s}.d2{transition-delay:.16s}.d3{transition-delay:.24s}
+    .container { max-width: 1180px; margin: 0 auto; width: 100%; }
+
+    /* ─── HERO ─── */
+    #hero {
+      min-height: 92vh; display: flex; align-items: center;
+      padding: 130px 40px 70px; position: relative; overflow: hidden;
+      background:
+        radial-gradient(1200px 600px at 80% -10%, rgba(46,123,214,0.18), transparent 60%),
+        radial-gradient(900px 500px at 0% 110%, rgba(232,146,78,0.10), transparent 55%),
+        var(--navy);
+    }
+    #hero .lines { position: absolute; inset: 0; background-image: linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px); background-size: 60px 100%; pointer-events: none; }
+    #hero .eyebrow { font-size: 11px; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; color: var(--blue-light); margin-bottom: 22px; display: flex; align-items: center; gap: 10px; }
+    #hero .eyebrow::before { content: ''; width: 26px; height: 2px; background: var(--blue); }
+    #hero h1 { font-size: clamp(40px, 6vw, 76px); font-weight: 800; line-height: 1.04; letter-spacing: -0.03em; max-width: 760px; }
+    #hero .sub { font-size: clamp(15px, 1.7vw, 19px); color: var(--text); margin-top: 22px; line-height: 1.55; max-width: 520px; font-weight: 400; }
+    #hero .meta { display: flex; gap: 44px; margin-top: 52px; flex-wrap: wrap; }
+    #hero .meta-item span:first-child { display: block; font-size: 40px; font-weight: 800; color: var(--white); letter-spacing: -0.03em; line-height: 1; }
+    #hero .meta-item span:first-child em { color: var(--blue-light); font-style: normal; }
+    #hero .meta-item span:last-child { font-size: 11px; font-weight: 600; color: var(--text-dim); letter-spacing: 0.08em; text-transform: uppercase; margin-top: 7px; display: block; }
+    #hero .byline { margin-top: 44px; font-size: 11px; color: var(--text-dim); letter-spacing: 0.06em; }
+
+    /* ─── CONTEÚDOS ─── */
+    #conteudos { padding: 90px 40px 110px; background: var(--navy-2); position: relative; }
+    .section-head { margin-bottom: 40px; max-width: 620px; }
+    .section-head .label { font-size: 10px; font-weight: 700; letter-spacing: 0.22em; text-transform: uppercase; color: var(--blue-light); margin-bottom: 12px; display: block; }
+    .section-head h2 { font-size: clamp(30px, 4vw, 46px); font-weight: 800; line-height: 1.1; letter-spacing: -0.025em; }
+    .section-head p { font-size: 15px; color: var(--text); margin-top: 12px; line-height: 1.55; }
+
+    .filter-bar { display: flex; gap: 8px; margin-bottom: 36px; flex-wrap: wrap; }
+    .filter-btn {
+      padding: 8px 17px; border-radius: 100px; border: 1px solid var(--line);
+      background: rgba(255,255,255,0.04); color: var(--text-dim);
+      font-family: var(--font); font-size: 12px; font-weight: 700;
+      letter-spacing: 0.04em; cursor: pointer; transition: all 0.15s;
+    }
+    .filter-btn:hover { background: rgba(255,255,255,0.09); color: var(--white); }
+    .filter-btn.active { background: var(--blue); border-color: var(--blue); color: var(--white); }
+    .filter-count { display: inline-flex; align-items: center; justify-content: center; min-width: 18px; height: 18px; padding: 0 5px; border-radius: 100px; background: rgba(255,255,255,0.14); font-size: 10px; font-weight: 700; margin-left: 7px; }
+    .filter-btn.active .filter-count { background: rgba(255,255,255,0.25); }
+
+    .posts-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 22px; }
+
+    .pcard { background: rgba(255,255,255,0.025); border: 1px solid var(--line); border-radius: 16px; overflow: hidden; transition: border-color 0.2s, transform 0.2s; }
+    .pcard.hidden { display: none; }
+    .pcard:hover { border-color: rgba(46,123,214,0.4); transform: translateY(-3px); }
+
+    .pcard .thumb { aspect-ratio: 4/5; overflow: hidden; position: relative; background: var(--navy); cursor: pointer; }
+    .pcard .thumb img { width: 100%; height: 100%; object-fit: cover; object-position: center top; display: block; transition: transform 0.4s; }
+    .pcard .thumb:hover img { transform: scale(1.04); }
+    .pcard .thumb .badge { position: absolute; top: 11px; left: 11px; color: var(--white); font-size: 9px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; padding: 4px 10px; border-radius: 100px; backdrop-filter: blur(4px); }
+    .badge-institucional { background: rgba(232,146,78,0.92); }
+    .badge-educativo     { background: rgba(46,123,214,0.92); }
+    .badge-diagnostico   { background: rgba(16,46,84,0.92); border: 1px solid var(--blue); }
+    .pcard .thumb .zoom { position: absolute; bottom: 11px; right: 11px; font-size: 9px; font-weight: 700; color: rgba(255,255,255,0.85); background: rgba(0,0,0,0.45); padding: 4px 9px; border-radius: 100px; opacity: 0; transition: opacity 0.2s; }
+    .pcard .thumb:hover .zoom { opacity: 1; }
+
+    .cbody { padding: 18px 20px 0; }
+    .pnum { font-size: 9px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--blue-light); margin-bottom: 6px; }
+    .ptitle { font-size: 16px; font-weight: 700; line-height: 1.3; color: var(--white); margin-bottom: 9px; letter-spacing: -0.01em; }
+    .phook { font-size: 12.5px; color: var(--text); line-height: 1.5; border-left: 2px solid rgba(46,123,214,0.5); padding-left: 10px; }
+
+    .expand-btn {
+      display: flex; align-items: center; justify-content: space-between; width: 100%;
+      padding: 14px 20px; background: none; border: none; border-top: 1px solid var(--line);
+      color: var(--text-dim); font-family: var(--font); font-size: 11px; font-weight: 700;
+      letter-spacing: 0.06em; text-transform: uppercase; cursor: pointer; margin-top: 16px; transition: color 0.15s;
+    }
+    .expand-btn:hover { color: var(--white); }
+    .expand-btn .chevron { transition: transform 0.25s; font-size: 13px; }
+    .expand-btn.open .chevron { transform: rotate(180deg); }
+
+    .brief { padding: 0 20px; max-height: 0; overflow: hidden; transition: max-height 0.45s ease, padding 0.3s; }
+    .brief.open { max-height: 1400px; padding: 4px 20px 22px; }
+    .brief-section { margin-bottom: 16px; }
+    .brief-lbl { font-size: 9px; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: var(--blue-light); margin-bottom: 7px; }
+    .brief-text { font-size: 13px; color: var(--text); line-height: 1.62; }
+    .brief-text p { margin-bottom: 9px; }
+    .brief-text p:last-child { margin-bottom: 0; }
+    .brief-card { font-size: 13px; color: rgba(255,255,255,0.78); line-height: 1.55; font-weight: 500; }
+    .brief-cta { display: flex; align-items: flex-start; gap: 8px; font-size: 12.5px; font-weight: 600; color: var(--orange); line-height: 1.45; margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--line); }
+    .brief-cta::before { content: '→'; flex-shrink: 0; }
+    .brief-tags { font-size: 11px; color: var(--text-dim); line-height: 1.6; margin-top: 12px; word-spacing: 2px; }
+
+    /* ─── RESUMO ─── */
+    #resumo { padding: 80px 40px 90px; background: var(--navy); }
+    .closing { font-size: clamp(24px, 3.2vw, 40px); font-weight: 800; line-height: 1.18; letter-spacing: -0.025em; max-width: 720px; }
+    .foot { margin-top: 56px; padding-top: 26px; border-top: 1px solid var(--line); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; }
+    .foot p { font-size: 12px; color: var(--text-dim); line-height: 1.6; }
+    .foot .logo span { font-size: 14px; opacity: 0.6; }
+
+    /* ─── LIGHTBOX ─── */
+    .lb { position: fixed; inset: 0; z-index: 9999; background: rgba(5,12,22,0.95); display: none; align-items: center; justify-content: center; padding: 24px; }
+    .lb.open { display: flex; }
+    .lb-inner { position: relative; max-width: 460px; width: 100%; }
+    .lb-inner img { width: 100%; border-radius: 8px; display: block; box-shadow: 0 30px 80px rgba(0,0,0,0.6); }
+    .lb-close { position: absolute; top: -14px; right: -14px; width: 30px; height: 30px; border-radius: 50%; background: var(--blue); border: none; cursor: pointer; color: white; font-size: 14px; display: flex; align-items: center; justify-content: center; }
+
+    /* ─── RESPONSIVE ─── */
+    @media (max-width: 680px) {
+      .nav { padding: 12px 20px; }
+      .nav-tag { display: none; }
+      #hero { padding: 110px 20px 60px; }
+      #hero .meta { gap: 28px; }
+      #hero .meta-item span:first-child { font-size: 32px; }
+      #conteudos, #resumo { padding-left: 20px; padding-right: 20px; }
+      .posts-grid { grid-template-columns: 1fr; }
+      .foot { flex-direction: column; align-items: flex-start; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ─── NAV ─── -->
+<nav class="nav">
+  <div class="logo">
+    <svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M16 4 L28 26 H4 Z" stroke="#5DA9E9" stroke-width="2.2" stroke-linejoin="round"/>
+      <circle cx="16" cy="20" r="3" fill="#E8924E"/>
+    </svg>
+    <span>eye <b>consult</b></span>
+  </div>
+  <span class="nav-tag">Junho · Instagram</span>
+</nav>
+
+<!-- ─── HERO ─── -->
+<section id="hero">
+  <div class="lines"></div>
+  <div class="container">
+    <div class="eyebrow reveal">Calendário Editorial · Instagram</div>
+    <h1 class="reveal d1">Conteúdo de <span class="blue">Junho</span><br>Eye Consult</h1>
+    <p class="sub reveal d2">12 conteúdos de gestão para clínicas oftalmológicas. Cada peça com sua arte, ângulo no funil e legenda pronta para publicar.</p>
+    <p class="byline reveal d3">Apresentação por Arrive In Digital</p>
+  </div>
+</section>
+
+<!-- ─── CONTEÚDOS ─── -->
+<section id="conteudos">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="label">Os conteúdos</span>
+      <h2>12 publicações</h2>
+      <p>Filtre por tipo de peça. Clique na imagem para ampliar e em "Ver brief" para o texto do card, a legenda completa e o CTA.</p>
+    </div>
+
+    <div class="filter-bar reveal d1">
+      <button class="filter-btn active" onclick="filter('todos', this)">Todos <span class="filter-count">12</span></button>
+      <button class="filter-btn" onclick="filter('institucional', this)">Institucional <span class="filter-count">4</span></button>
+      <button class="filter-btn" onclick="filter('educativo', this)">Educativos <span class="filter-count">7</span></button>
+      <button class="filter-btn" onclick="filter('diagnostico', this)">Diagnóstico <span class="filter-count">1</span></button>
+    </div>
+
+    <div class="posts-grid">
+
+      <!-- POST 1 -->
+      <div class="pcard" data-format="institucional">
+        <div class="thumb" onclick="lb('assets/images/post-01.png')">
+          <img src="assets/images/post-01.png" alt="Post 1">
+          <span class="badge badge-institucional">Institucional</span>
+          <span class="zoom">ampliar ⤢</span>
+        </div>
+        <div class="cbody">
+          <div class="pnum">Post 1 · Apresentação · Topo</div>
+          <div class="ptitle">Gestão estratégica para clínicas oftalmológicas</div>
+          <div class="phook">A peça de boas-vindas: o que a Eye Consult faz e por que existe.</div>
+        </div>
+        <button class="expand-btn" onclick="toggle(this)">Ver brief <span class="chevron">▾</span></button>
+        <div class="brief">
+          <div class="brief-section"><div class="brief-lbl">Texto do card</div><div class="brief-card">Organizamos processos · Engajamos equipes · Transformamos desafios em resultados · Crescimento previsível e sustentável.</div></div>
+          <div class="brief-section"><div class="brief-lbl">Legenda</div><div class="brief-text">
+            <p>Existe uma diferença entre uma clínica que funciona e uma clínica que é bem administrada. A primeira atende, fatura e segue ocupada. A segunda sabe para onde está indo.</p>
+            <p>A Eye Consult nasceu para o segundo grupo. Trabalhamos a gestão de clínicas oftalmológicas de ponta a ponta — da recepção ao centro cirúrgico —, organizando processos, engajando equipes e transformando o esforço do dia a dia em resultado previsível.</p>
+            <p>Não vendemos fórmula pronta. Estruturamos o que cada clínica precisa para crescer com clareza e segurança, no ritmo certo.</p>
+          </div></div>
+          <div class="brief-cta">Acompanhe por aqui. Nos próximos conteúdos, mostramos como pensamos cada parte dessa gestão.</div>
+          <div class="brief-tags">#oftalmologia #gestaooftalmologica #gestaodeclinicas #clinicaoftalmologica #medicogestor #consultoriamedica</div>
+        </div>
+      </div>
+
+      <!-- POST 2 -->
+      <div class="pcard" data-format="educativo">
+        <div class="thumb" onclick="lb('assets/images/post-02.png')">
+          <img src="assets/images/post-02.png" alt="Post 2">
+          <span class="badge badge-educativo">Educativo</span>
+          <span class="zoom">ampliar ⤢</span>
+        </div>
+        <div class="cbody">
+          <div class="pnum">Post 2 · Dor · Topo</div>
+          <div class="ptitle">Sua clínica pode estar crescendo menos do que deveria</div>
+          <div class="phook">Trabalhar muito não é o mesmo que crescer. O que trava raramente é esforço — é clareza.</div>
+        </div>
+        <button class="expand-btn" onclick="toggle(this)">Ver brief <span class="chevron">▾</span></button>
+        <div class="brief">
+          <div class="brief-section"><div class="brief-lbl">Texto do card</div><div class="brief-card">Muitos oftalmologistas trabalham muito, mas não têm clareza do que realmente está travando o crescimento. Isso pode gerar: resultados abaixo do potencial · sobrecarga da equipe · perda de oportunidades e faturamento.</div></div>
+          <div class="brief-section"><div class="brief-lbl">Legenda</div><div class="brief-text">
+            <p>Trabalhar muito não é o mesmo que crescer. Muitas clínicas oftalmológicas vivem cheias, com a agenda lotada, e mesmo assim não saem do lugar.</p>
+            <p>O motivo quase nunca é falta de esforço. É falta de clareza. Quando não se enxerga o que trava o crescimento — um processo que emperra, um custo que consome o resultado, uma equipe sobrecarregada —, cada problema é tratado de forma isolada, e o todo continua parado.</p>
+            <p>O primeiro passo para crescer não é fazer mais. É entender o que está te segurando. É exatamente aí que a Eye Consult começa: identifica, organiza e transforma a gestão em crescimento real.</p>
+          </div></div>
+          <div class="brief-tags">#oftalmologia #gestaodeclinicas #gestaooftalmologica #clinicaoftalmologica #medicogestor #consultoriamedica</div>
+        </div>
+      </div>
+
+      <!-- POST 3 -->
+      <div class="pcard" data-format="educativo">
+        <div class="thumb" onclick="lb('assets/images/post-03.png')">
+          <img src="assets/images/post-03.png" alt="Post 3">
+          <span class="badge badge-educativo">Educativo</span>
+          <span class="zoom">ampliar ⤢</span>
+        </div>
+        <div class="cbody">
+          <div class="pnum">Post 3 · Pessoas · Topo</div>
+          <div class="ptitle">Motivação e produtividade</div>
+          <div class="phook">A motivação da equipe é tratada como detalhe — até o dia em que cobra a conta.</div>
+        </div>
+        <button class="expand-btn" onclick="toggle(this)">Ver brief <span class="chevron">▾</span></button>
+        <div class="brief">
+          <div class="brief-section"><div class="brief-lbl">Texto do card</div><div class="brief-card">Motivação não se impõe. Se constrói com ambiente, reconhecimento e propósito. Quando sua equipe entende o porquê do que faz, o resultado é consequência.</div></div>
+          <div class="brief-section"><div class="brief-lbl">Legenda</div><div class="brief-text">
+            <p>A motivação da equipe costuma ser tratada como um detalhe — até o dia em que ela cobra a conta.</p>
+            <p>Um colaborador desanimado atende mais devagar, comete mais enganos e transmite ao paciente uma experiência abaixo do que a clínica gostaria de oferecer. Nada disso aparece de imediato em um número, mas tudo isso afeta diretamente a produtividade e a imagem do negócio.</p>
+            <p>Cuidar das pessoas que cuidam dos pacientes não é generosidade. É gestão. E é uma das formas mais eficientes de elevar o desempenho de uma clínica.</p>
+          </div></div>
+          <div class="brief-cta">Salve este conteúdo e comece a transformar o clima da sua clínica em resultados reais.</div>
+          <div class="brief-tags">#oftalmologia #gestaodeclinicas #gestaodepessoas #clinicaoftalmologica #gestaooftalmologica #medicogestor</div>
+        </div>
+      </div>
+
+      <!-- POST 4 -->
+      <div class="pcard" data-format="educativo">
+        <div class="thumb" onclick="lb('assets/images/post-04.png')">
+          <img src="assets/images/post-04.png" alt="Post 4">
+          <span class="badge badge-educativo">Educativo</span>
+          <span class="zoom">ampliar ⤢</span>
+        </div>
+        <div class="cbody">
+          <div class="pnum">Post 4 · Pessoas · Meio</div>
+          <div class="ptitle">O papel da gestão em motivar</div>
+          <div class="phook">Esperar que a equipe se motive sozinha é um dos enganos mais comuns na gestão.</div>
+        </div>
+        <button class="expand-btn" onclick="toggle(this)">Ver brief <span class="chevron">▾</span></button>
+        <div class="brief">
+          <div class="brief-section"><div class="brief-lbl">Texto do card</div><div class="brief-card">Motivar a equipe não acontece por acaso. É função da liderança, da cultura e do exemplo que você dá todos os dias.</div></div>
+          <div class="brief-section"><div class="brief-lbl">Legenda</div><div class="brief-text">
+            <p>Esperar que a equipe se motive sozinha é um dos enganos mais comuns na gestão de uma clínica.</p>
+            <p>A motivação real nasce de coisas concretas: cada pessoa saber o que se espera dela, receber reconhecimento quando entrega bem e ter metas que sejam desafiadoras, porém alcançáveis. Isso é responsabilidade de quem lidera, não do acaso.</p>
+            <p>Quando a gestão assume esse papel com método, o ambiente muda — e a produtividade acompanha. Liderar pessoas é uma habilidade que se aprende e se estrutura, assim como qualquer outra área do negócio.</p>
+          </div></div>
+          <div class="brief-cta">Salve este conteúdo e comece a inspirar sua equipe com gestão e liderança.</div>
+          <div class="brief-tags">#oftalmologia #gestaodeclinicas #lideranca #gestaodepessoas #gestaooftalmologica #medicogestor</div>
+        </div>
+      </div>
+
+      <!-- POST 5 -->
+      <div class="pcard" data-format="educativo">
+        <div class="thumb" onclick="lb('assets/images/post-05.png')">
+          <img src="assets/images/post-05.png" alt="Post 5">
+          <span class="badge badge-educativo">Educativo</span>
+          <span class="zoom">ampliar ⤢</span>
+        </div>
+        <div class="cbody">
+          <div class="pnum">Post 5 · Planejamento · Topo</div>
+          <div class="ptitle">A importância de planejar</div>
+          <div class="phook">Estar ocupado e estar no controle são coisas diferentes.</div>
+        </div>
+        <button class="expand-btn" onclick="toggle(this)">Ver brief <span class="chevron">▾</span></button>
+        <div class="brief">
+          <div class="brief-section"><div class="brief-lbl">Texto do card</div><div class="brief-card">Planejar não é engessar. É criar direção com base em objetivos e realidade. Sem planejamento, a clínica vira refém do improviso e das demandas do dia.</div></div>
+          <div class="brief-section"><div class="brief-lbl">Legenda</div><div class="brief-text">
+            <p>Muitas clínicas confundem estar ocupado com estar no controle. São coisas diferentes.</p>
+            <p>Sem planejamento, o dia a dia é uma sucessão de reações: resolve-se o problema que aparece, atende-se a urgência da vez, e o negócio caminha empurrado pelas circunstâncias. Esse modo de operar cansa a equipe e impede qualquer construção de futuro.</p>
+            <p>Planejar não exige prever tudo. Exige definir para onde se quer ir e organizar as decisões nessa direção. É o que diferencia uma clínica que sobrevive de uma que evolui.</p>
+          </div></div>
+          <div class="brief-cta">Salve este conteúdo e comece a planejar um crescimento sólido e sustentável.</div>
+          <div class="brief-tags">#oftalmologia #gestaodeclinicas #planejamento #gestaooftalmologica #clinicaoftalmologica #medicogestor</div>
+        </div>
+      </div>
+
+      <!-- POST 6 -->
+      <div class="pcard" data-format="educativo">
+        <div class="thumb" onclick="lb('assets/images/post-06.png')">
+          <img src="assets/images/post-06.png" alt="Post 6">
+          <span class="badge badge-educativo">Educativo</span>
+          <span class="zoom">ampliar ⤢</span>
+        </div>
+        <div class="cbody">
+          <div class="pnum">Post 6 · Planejamento · Meio</div>
+          <div class="ptitle">Os três horizontes</div>
+          <div class="phook">Curto cuida do caixa de hoje. Médio organiza a estrutura. Longo constrói o futuro.</div>
+        </div>
+        <button class="expand-btn" onclick="toggle(this)">Ver brief <span class="chevron">▾</span></button>
+        <div class="brief">
+          <div class="brief-section"><div class="brief-lbl">Texto do card</div><div class="brief-card">Toda clínica precisa enxergar três horizontes: curto, médio e longo prazo. O curto mantém a clínica saudável hoje. O médio estrutura processos e equipe. O longo constrói o futuro do negócio.</div></div>
+          <div class="brief-section"><div class="brief-lbl">Legenda</div><div class="brief-text">
+            <p>A maioria das clínicas vive presa a um único horizonte: o caixa do mês. E é justamente por isso que muitas nunca saem do lugar.</p>
+            <p>Uma gestão saudável trabalha com três horizontes ao mesmo tempo. O curto prazo garante o funcionamento de hoje. O médio prazo organiza estrutura, equipe e processos. O longo prazo define onde a clínica quer chegar e prepara o caminho até lá.</p>
+            <p>Equilibrar os três é o que transforma esforço diário em crescimento com direção. Sem isso, trabalha-se muito e avança-se pouco.</p>
+          </div></div>
+          <div class="brief-cta">Comente PLANEJAMENTO que mostramos como estruturamos esses horizontes em uma clínica.</div>
+          <div class="brief-tags">#oftalmologia #gestaodeclinicas #planejamentoestrategico #gestaooftalmologica #consultoriamedica #medicogestor</div>
+        </div>
+      </div>
+
+      <!-- POST 7 -->
+      <div class="pcard" data-format="diagnostico">
+        <div class="thumb" onclick="lb('assets/images/post-07.png')">
+          <img src="assets/images/post-07.png" alt="Post 7">
+          <span class="badge badge-diagnostico">Diagnóstico</span>
+          <span class="zoom">ampliar ⤢</span>
+        </div>
+        <div class="cbody">
+          <div class="pnum">Post 7 · Serviço · Meio/Fundo</div>
+          <div class="ptitle">Diagnóstico certo. Estratégia precisa. Crescimento real</div>
+          <div class="phook">Crescer sem diagnóstico é apostar. O diagnóstico tira a clínica do escuro.</div>
+        </div>
+        <button class="expand-btn" onclick="toggle(this)">Ver brief <span class="chevron">▾</span></button>
+        <div class="brief">
+          <div class="brief-section"><div class="brief-lbl">Texto do card</div><div class="brief-card">Antes de crescer, é preciso entender onde estão os gargalos que travam sua clínica. O que analisamos: desempenho financeiro e indicadores · processos e produtividade da equipe · marketing, captação e relacionamento · experiência do paciente e jornada completa.</div></div>
+          <div class="brief-section"><div class="brief-lbl">Legenda</div><div class="brief-text">
+            <p>Crescer sem diagnóstico é apostar. Pode até dar certo por um tempo, mas não se sustenta — porque ninguém constrói com solidez sobre o que não enxerga.</p>
+            <p>O diagnóstico é o que tira a clínica do escuro. Antes de propor qualquer mudança, olhamos para o todo: o desempenho financeiro e os indicadores que realmente importam, os processos e a produtividade da equipe, a captação e o relacionamento com o paciente, e a experiência ao longo de toda a jornada de atendimento.</p>
+            <p>É desse olhar completo que nasce a estratégia certa — a que ataca o que trava o crescimento, não o que apenas incomoda. Em nossa experiência com clínicas de oftalmologia, esse processo costuma destravar um crescimento médio de cerca de 30%. Não é promessa: é o resultado de organizar o que antes estava no improviso.</p>
+          </div></div>
+          <div class="brief-cta">Comente DIAGNÓSTICO que explicamos como aplicamos isso na sua clínica.</div>
+          <div class="brief-tags">#oftalmologia #gestaooftalmologica #gestaodeclinicas #clinicaoftalmologica #consultoriamedica #medicogestor</div>
+        </div>
+      </div>
+
+      <!-- POST 8 -->
+      <div class="pcard" data-format="educativo">
+        <div class="thumb" onclick="lb('assets/images/post-08.png')">
+          <img src="assets/images/post-08.png" alt="Post 8">
+          <span class="badge badge-educativo">Educativo</span>
+          <span class="zoom">ampliar ⤢</span>
+        </div>
+        <div class="cbody">
+          <div class="pnum">Post 8 · Profissionalização · Fundo</div>
+          <div class="ptitle">Profissionalizar a gestão</div>
+          <div class="phook">Profissionalizar não é afastar a família. É dar estrutura ao negócio.</div>
+        </div>
+        <button class="expand-btn" onclick="toggle(this)">Ver brief <span class="chevron">▾</span></button>
+        <div class="brief">
+          <div class="brief-section"><div class="brief-lbl">Texto do card</div><div class="brief-card">Profissionalizar a gestão é o que separa clínicas que sobrevivem daquelas que prosperam. Gestão profissional não é burocracia — é clareza, controle e decisões que geram resultado.</div></div>
+          <div class="brief-section"><div class="brief-lbl">Legenda</div><div class="brief-text">
+            <p>Toda clínica nasce de forma pessoal — e muitas crescem mantendo a gestão "em família", com decisões tomadas no improviso e papéis pouco definidos. Em um certo ponto, esse modelo deixa de sustentar o crescimento.</p>
+            <p>Profissionalizar a gestão não é tirar a família do negócio. É dar a ele estrutura: cada pessoa com um papel claro, processos que não dependem de uma única cabeça e decisões apoiadas em números, não em impressões. É o que separa uma clínica de uma empresa de saúde organizada.</p>
+            <p>Esse é exatamente o trabalho da Eye Consult: estruturar essa transição, separar o médico da operação do dia a dia e construir um crescimento com previsibilidade.</p>
+          </div></div>
+          <div class="brief-cta">Comente GESTÃO que conversamos sobre como começar.</div>
+          <div class="brief-tags">#oftalmologia #gestaooftalmologica #gestaodeclinicas #consultoriamedica #clinicaoftalmologica #medicogestor</div>
+        </div>
+      </div>
+
+      <!-- POST 9 -->
+      <div class="pcard" data-format="institucional">
+        <div class="thumb" onclick="lb('assets/images/post-09.png')">
+          <img src="assets/images/post-09.png" alt="Post 9">
+          <span class="badge badge-institucional">Institucional</span>
+          <span class="zoom">ampliar ⤢</span>
+        </div>
+        <div class="cbody">
+          <div class="pnum">Post 9 · Oferta · Fundo</div>
+          <div class="ptitle">Mais do que consultoria, parceria</div>
+          <div class="phook">Consultoria que entrega relatório e vai embora resolve pouco.</div>
+        </div>
+        <button class="expand-btn" onclick="toggle(this)">Ver brief <span class="chevron">▾</span></button>
+        <div class="brief">
+          <div class="brief-section"><div class="brief-lbl">Texto do card</div><div class="brief-card">Parceria para resultados sustentáveis. Nossa abordagem garante: estratégias personalizadas · decisões mais assertivas · foco no que gera crescimento · segurança para investir e escalar.</div></div>
+          <div class="brief-section"><div class="brief-lbl">Legenda</div><div class="brief-text">
+            <p>Consultoria que entrega relatório e vai embora resolve pouco. O problema raramente está em saber o que fazer — está em sustentar a mudança no dia a dia, quando a rotina aperta e o impulso inicial passa.</p>
+            <p>Por isso a Eye Consult trabalha como parceira, não como visitante. Ficamos perto da operação: construímos estratégias para a realidade da sua clínica, ajudamos a tomar decisões com base em dados e mantemos o foco no que de fato gera crescimento — não no que só parece urgente.</p>
+            <p>Crescer não é inflar números por um mês. É preparar o negócio para o futuro, com segurança para investir e escalar sem perder o controle.</p>
+          </div></div>
+          <div class="brief-cta">Conte com a Eye Consult para levar sua clínica ao próximo nível.</div>
+          <div class="brief-tags">#oftalmologia #gestaooftalmologica #gestaodeclinicas #consultoriamedica #clinicaoftalmologica #medicogestor</div>
+        </div>
+      </div>
+
+      <!-- POST 10 -->
+      <div class="pcard" data-format="institucional">
+        <div class="thumb" onclick="lb('assets/images/post-10.png')">
+          <img src="assets/images/post-10.png" alt="Post 10">
+          <span class="badge badge-institucional">Institucional</span>
+          <span class="zoom">ampliar ⤢</span>
+        </div>
+        <div class="cbody">
+          <div class="pnum">Post 10 · Oferta · Fundo</div>
+          <div class="ptitle">Processos claros. Equipes alinhadas. Resultados previsíveis</div>
+          <div class="phook">Resultado previsível não é sorte. É o que acontece quando a clínica opera com método.</div>
+        </div>
+        <button class="expand-btn" onclick="toggle(this)">Ver brief <span class="chevron">▾</span></button>
+        <div class="brief">
+          <div class="brief-section"><div class="brief-lbl">Texto do card</div><div class="brief-card">Clínicas de alta performance não dependem de sorte. Dependem de gestão, método e acompanhamento estratégico. Com a Eye Consult você tem: processos organizados · equipes alinhadas · indicadores que mostram o caminho · decisões baseadas em dados.</div></div>
+          <div class="brief-section"><div class="brief-lbl">Legenda</div><div class="brief-text">
+            <p>Resultado previsível não é sorte. É o que acontece quando uma clínica para de depender da boa vontade do dia e passa a operar com método.</p>
+            <p>Três coisas sustentam isso. Processos claros, para que o atendimento não dependa de quem está de plantão. Equipes alinhadas, que sabem o que se espera delas e por quê. E indicadores que mostram o caminho, para que cada decisão seja tomada com base no que os números dizem — e não na impressão do momento.</p>
+            <p>Clínicas oftalmológicas de alta performance têm isso em comum: gestão, método e acompanhamento estratégico. É exatamente o que a Eye Consult estrutura.</p>
+          </div></div>
+          <div class="brief-cta">Transformamos sua clínica em um negócio sólido e sustentável. Comente GESTÃO para entender como.</div>
+          <div class="brief-tags">#oftalmologia #gestaooftalmologica #gestaodeclinicas #clinicaoftalmologica #medicogestor #consultoriamedica</div>
+        </div>
+      </div>
+
+      <!-- POST 11 -->
+      <div class="pcard" data-format="institucional">
+        <div class="thumb" onclick="lb('assets/images/post-11.png')">
+          <img src="assets/images/post-11.png" alt="Post 11">
+          <span class="badge badge-institucional">Institucional</span>
+          <span class="zoom">ampliar ⤢</span>
+        </div>
+        <div class="cbody">
+          <div class="pnum">Post 11 · Oferta · Fundo</div>
+          <div class="ptitle">Gestão inteligente hoje. Crescimento sustentável amanhã</div>
+          <div class="phook">O crescimento de amanhã é construído pelas decisões de hoje.</div>
+        </div>
+        <button class="expand-btn" onclick="toggle(this)">Ver brief <span class="chevron">▾</span></button>
+        <div class="brief">
+          <div class="brief-section"><div class="brief-lbl">Texto do card</div><div class="brief-card">Com a Eye Consult você tem: planejamento estratégico para decisões mais assertivas · processos claros que reduzem custos ocultos · equipes alinhadas e engajadas · visão de futuro com indicadores.</div></div>
+          <div class="brief-section"><div class="brief-lbl">Legenda</div><div class="brief-text">
+            <p>O crescimento de amanhã é construído pelas decisões de hoje. Clínicas que só reagem ao presente acabam reféns dele; clínicas que pensam à frente constroem trajetória.</p>
+            <p>Gestão inteligente é isso: planejar com estratégia, manter processos claros para que a operação não dependa de uma só pessoa, ter equipes engajadas e enxergar o futuro com indicadores — não com achismo. Cada uma dessas peças sozinha ajuda. Juntas, mudam o patamar do negócio.</p>
+            <p>É esse conjunto que separa a clínica que sobrevive da que cresce com segurança, ano após ano.</p>
+          </div></div>
+          <div class="brief-cta">A Eye Consult transforma a gestão da sua clínica em resultados sólidos e crescimento sustentável.</div>
+          <div class="brief-tags">#oftalmologia #gestaooftalmologica #gestaodeclinicas #clinicaoftalmologica #medicogestor #planejamentoestrategico</div>
+        </div>
+      </div>
+
+      <!-- POST 12 -->
+      <div class="pcard" data-format="educativo">
+        <div class="thumb" onclick="lb('assets/images/post-12.png')">
+          <img src="assets/images/post-12.png" alt="Post 12">
+          <span class="badge badge-educativo">Educativo</span>
+          <span class="zoom">ampliar ⤢</span>
+        </div>
+        <div class="cbody">
+          <div class="pnum">Post 12 · Financeiro · Topo</div>
+          <div class="ptitle">Misturar PJ e CPF</div>
+          <div class="phook">Quando a conta da clínica e a pessoal se misturam, o negócio adoece em silêncio.</div>
+        </div>
+        <button class="expand-btn" onclick="toggle(this)">Ver brief <span class="chevron">▾</span></button>
+        <div class="brief">
+          <div class="brief-section"><div class="brief-lbl">Texto do card</div><div class="brief-card">Misturar PJ e CPF pode estar te impedindo de crescer. Você trabalha mais, mas os resultados não aparecem. Separar essas estruturas é o primeiro passo para uma gestão profissional e decisões mais inteligentes.</div></div>
+          <div class="brief-section"><div class="brief-lbl">Legenda</div><div class="brief-text">
+            <p>Este é um dos erros mais comuns que encontramos em clínicas — e um dos que mais passam despercebidos.</p>
+            <p>O médico usa o caixa da empresa para despesas pessoais, não define um pró-labore claro e, aos poucos, deixa de saber o que pertence à clínica e o que pertence a ele. O resultado é uma confusão que esconde a verdadeira situação do negócio: não se sabe se a clínica vai bem, vai mal, ou apenas parece ir bem porque ainda há dinheiro em conta.</p>
+            <p>Separar pessoa física de pessoa jurídica não é burocracia. É o que permite enxergar a clínica com honestidade e tomar decisões com base na realidade, não na impressão.</p>
+          </div></div>
+          <div class="brief-cta">Salve este conteúdo e comece a organizar o que realmente importa.</div>
+          <div class="brief-tags">#oftalmologia #gestaodeclinicas #gestaofinanceira #gestaooftalmologica #clinicaoftalmologica #medicogestor</div>
+        </div>
+      </div>
+
+    </div><!-- /posts-grid -->
+  </div>
+</section>
+
+<!-- ─── RESUMO ─── -->
+<section id="resumo">
+  <div class="container">
+    <div class="foot reveal">
+      <p>Eye Consult · Gestão para o mercado de oftalmologia<br>
+      <strong style="color:var(--text)">Calendário editorial produzido por Arrive In Digital</strong></p>
+      <div class="logo">
+        <svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M16 4 L28 26 H4 Z" stroke="#5DA9E9" stroke-width="2.2" stroke-linejoin="round"/>
+          <circle cx="16" cy="20" r="3" fill="#E8924E"/>
+        </svg>
+        <span>eye <b>consult</b></span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── LIGHTBOX ─── -->
+<div class="lb" id="lbox" onclick="lbBg(event)">
+  <div class="lb-inner">
+    <button class="lb-close" onclick="lbClose()">✕</button>
+    <img id="lbimg" src="" alt="">
+  </div>
+</div>
+
+<script>
+  /* Reveal */
+  const obs = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target); } }), { threshold: 0.1 });
+  document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+
+  /* Filter */
+  function filter(fmt, btn) {
+    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    document.querySelectorAll('.pcard').forEach(c => {
+      c.classList.toggle('hidden', fmt !== 'todos' && c.dataset.format !== fmt);
+    });
+  }
+
+  /* Expand */
+  function toggle(btn) {
+    const brief = btn.nextElementSibling;
+    const open = brief.classList.toggle('open');
+    btn.classList.toggle('open', open);
+    btn.innerHTML = (open ? 'Fechar brief ' : 'Ver brief ') + '<span class="chevron">' + (open ? '▴' : '▾') + '</span>';
+  }
+
+  /* Lightbox */
+  function lb(src) { document.getElementById('lbimg').src = src; document.getElementById('lbox').classList.add('open'); document.body.style.overflow='hidden'; }
+  function lbClose() { document.getElementById('lbox').classList.remove('open'); document.body.style.overflow=''; }
+  function lbBg(e) { if (e.target === document.getElementById('lbox')) lbClose(); }
+  document.addEventListener('keydown', e => { if (e.key==='Escape') lbClose(); });
+</script>
+
+</body>
+</html>
